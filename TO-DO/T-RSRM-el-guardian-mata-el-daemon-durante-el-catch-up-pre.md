@@ -57,3 +57,10 @@ Cada conexión SQLite reserva `cache_size = -64000` (64 MB) y `mmap_size = 26843
 ## Relacionado
 
 El coste de la resíntesis completa en cada `sync` agrava el problema, porque alarga el catch-up; tiene su propio item en este registro. El estado de la migración está en la memoria del proyecto (`codegraph-upstream-1-6-migration`).
+
+## Estado a 2026-12-26
+
+- El motor vivo es upstream 1.6.7 con parches propios (rama `cyber/upstream-1.6.7`), que corrige varias causas de muerte del daemon. Índice rehecho entero.
+- Los lanzadores de `W:/bin` fijan `CODEGRAPH_WATCHDOG_TIMEOUT_MS=600000` (paso 2 de la propuesta). El pool sigue en 16 workers: `CODEGRAPH_QUERY_POOL_SIZE` no se ha tocado.
+- Primer catch-up con consultas a la vez: sin muertes, consultas en 4 s mientras terminaba.
+- `daemon.log` empieza de cero el 2026-12-26. Falta observar varios días para cerrar.

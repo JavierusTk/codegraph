@@ -36,3 +36,9 @@ La sincronización diaria es la red de seguridad del grafo, porque el watcher es
 
 - Qué causa tuvieron los otros cinco `exit=1`.
 - Si basta con subir `--max-old-space-size` o el consumo crece con el tamaño del grafo.
+
+## Estado a 2026-12-26
+
+- `codegraph-sync.bat` da 6 GB a Node y borra el cerrojo huérfano con PID reutilizado.
+- Con el motor 1.6.7, una pasada real de la tarea con una unidad añadida: `exit=0`, 117 s, pico de 4,0 GB entre todos los procesos.
+- Sin probar con muchos ficheros cambiados. Faltan las siete noches seguidas con `exit=0`.
