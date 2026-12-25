@@ -2597,19 +2597,26 @@ function classThroughAliases(simple: string, fromFile: string, context: Resoluti
 
 const ALIAS_KINDS: ReadonlySet<string> = new Set(['type_alias']);
 
-/** The file whose path shares the longest directory prefix with `from`. */
+/** The file fewest folders away from `from`; of those as near, the one fewest folders deep. */
 function nearest(files: string[], from: string): string | null {
   if (files.length <= 1) return files[0] ?? null;
-  const dirs = from.split('/');
+  const dirs = from.split('/').slice(0, -1);
   let best: string | null = null;
-  let bestScore = -1;
+  let bestSteps = Infinity;
+  let bestDepth = Infinity;
   for (const f of files) {
-    const parts = f.split('/');
-    let score = 0;
-    while (score < parts.length && score < dirs.length && parts[score] === dirs[score]) score++;
-    if (score > bestScore) {
+    const parts = f.split('/').slice(0, -1);
+    let shared = 0;
+    while (shared < parts.length && shared < dirs.length && parts[shared] === dirs[shared]) shared++;
+    // Steps up from the file's folder and down to the copy's. Leading folders
+    // in common alone put a test double (`App/Tests/fakes/Db.pas`) before the
+    // unit it stands for (`App/Core/Db.pas`) for every other test. As near,
+    // the copy fewer folders down: an archived one nests under the unit's own.
+    const steps = dirs.length - shared + parts.length - shared;
+    if (steps < bestSteps || (steps === bestSteps && parts.length < bestDepth)) {
       best = f;
-      bestScore = score;
+      bestSteps = steps;
+      bestDepth = parts.length;
     }
   }
   return best;

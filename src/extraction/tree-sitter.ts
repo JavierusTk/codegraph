@@ -10665,15 +10665,16 @@ export class TreeSitterExtractor {
     const lower = head.toLowerCase();
     const local = this.pascalLocalType(lower, scope.locals);
     // Read for its value, a name Delphi's conventions give to data is never a
-    // routine's: lowercase words are locals, fields and enum values (`clRed`),
-    // where a C library's functions aren't (`mach_absolute_time`), and see
-    // PASCAL_DATA_NAME. A statement on its own runs a routine, and an event is
+    // routine's: lowercase words are locals and fields, where a C library's
+    // functions aren't (`mach_absolute_time`), and see PASCAL_DATA_NAME. A
+    // lowercase prefix is data's (`clRed`) as well as a routine's: `dmMain`,
+    // the function that gives a data module. What it names decides. A statement on its own runs a routine, and an event is
     // given one, whatever its name (`btnOKClick`).
     const read = mode !== 'call' && mode !== 'ref';
     if (read && PASCAL_DATA_NAME.test(path[path.length - 1]!)) return;
     if (path.length === 1) {
       if (PASCAL_NOT_ROUTINES.has(lower) || local !== undefined) return;
-      if (read && /^[a-z][A-Za-z]*$/.test(head)) return;
+      if (read && /^[a-z]+$/.test(head)) return;
       if (this.pascalDataNames(scope.classQn).has(lower)) return;
     } else if (local !== undefined) {
       // A local's declared class stands for it; a pointer type (`PNode`),
